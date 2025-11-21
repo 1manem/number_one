@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title || 'Admin App' %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Simple Admin + Chatbot</h1>
+      <nav>
+        <a href="/admin">Admin</a> | <a href="/purchases">Purchases</a>
+      </nav>
+    </header>
+    <main>
+      <%- body %>
+    </main>
+  </body>
+</html>

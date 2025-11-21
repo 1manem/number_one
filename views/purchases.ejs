@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Purchases</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Simple Admin + Chatbot</h1>
+      <nav>
+        <a href="/admin">Admin</a> | <a href="/purchases">Purchases</a>
+      </nav>
+    </header>
+    <main>
+<section>
+  <h2>Purchases</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>At</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <% purchases.forEach(p => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= p.name %></td>
+          <td><%= p.quantity %></td>
+          <td><%= p.total_price %></td>
+          <td><%= p.status %></td>
+          <td><%= p.created_at %></td>
+          <td>
+            <% if (p.status !== 'CANCELLED') { %>
+              <form action="/purchase/<%= p.id %>/cancel" method="post" style="display:inline">
+                <button type="submit">Cancel</button>
+              </form>
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+    </main>
+  </body>
+</html>

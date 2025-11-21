@@ -1,0 +1,32 @@
+number_one — Quick Start (Admin + Purchases)
+
+Prerequisites:
+- Node.js (16+)
+- Git (if cloning)
+
+Install & run:
+1. Open PowerShell and navigate to the project:
+   cd 'number_one'
+2. Install dependencies:
+   npm install
+3. Start the server:
+   npm start
+4. Open the admin UI in a browser:
+   http://localhost:3000/admin
+   View purchases: http://localhost:3000/purchases
+
+Database:
+- The app uses SQLite. On first run a file `database.sqlite` is created in the project root and seeded with 10 products and stock=20 each.
+- Purchases create a `PENDING` entry and decrement stock. Canceling a purchase sets `status` to `CANCELLED` and restores stock.
+
+Troubleshooting:
+- If port 3000 is already in use, either stop the process using it or set a different PORT env var before starting:
+  $env:PORT = '4000'; npm start
+- To inspect the DB use any SQLite client on `database.sqlite`.
+
+Publishing:
+- Use the included PowerShell script `publish_both_repos.ps1` in this folder to create and push both repos (interactive).
+
+Notes:
+- Chatbot functionality is in a separate repo `number_one_chatbot`.
+- Keep API keys out of source control; use environment variables for provider keys.
